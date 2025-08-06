@@ -34,7 +34,9 @@ async function fetchProperties(filters: Record<string, string | number> = {}): P
       throw new Error(`HTTP error! status: ${response.status}`)
     }
 
-    return await response.json()
+    const json = await response.json()
+return json.data // 👈 this ensures you return only the array
+
   } catch (error) {
     console.error("Failed to fetch properties:", error)
     return []
