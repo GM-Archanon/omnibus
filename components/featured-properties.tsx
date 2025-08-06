@@ -1,5 +1,5 @@
 "use client"
-
+export const dynamic = "force-dynamic" // ✅ Add this
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -40,7 +40,10 @@ export function FeaturedProperties() {
       try {
         // Replace with your actual backend API URL
         // This endpoint should return only featured properties
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/properties?featured=true`)
+       const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/properties.php?${queryParams}`, {
+  cache: "no-store",
+})
+
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`)
         }
